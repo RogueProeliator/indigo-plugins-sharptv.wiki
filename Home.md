@@ -52,5 +52,16 @@ These actions will set the respective setting on the TV as if you had gone throu
 ### Send Remote Key
 This action will send (via the network) a command that acts as if the selected button was pressed on the remote.
 
+# Scripting
+All of the actions of the plugin, as with any Indigo plugin, are available for use in Python scripts within Indigo. 
+
+**Plugin ID:** com.duncanware.sharpTvNetworkRemote
+
+Example scripting:
+
+    sharpPlugin = indigo.server.getPlugin(u'com.duncanware.sharpTvNetworkRemote')  
+    sharpPlugin.executeAction(u'toggleTVPower', deviceId=123456789)
+    sharpPlugin.executeAction(u'setVolumeLevel', deviceId=123456789, props={'volumeLevel':'13'})
+
 # Available Device States
 This plugin will track the current status/setting of many of the features of the television; examples include volume, current input, current channel, etc. Any changes done via the plugin/Indigo should be reflected in these device states nearly immediately. However, changes done via an external control (physical remote, buttons on the TV) will not be reflected until the plugin polls the television for its state. By default this occurs every 90 seconds, but you may customize this in the Device Properties within Indigo.
